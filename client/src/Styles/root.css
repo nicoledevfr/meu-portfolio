@@ -1,0 +1,10 @@
+:root {
+    --fonte-primeira: "Poppins", sans-serif;
+    --fonte-segunda:  "Monoton", sans-serif;
+    --cor-azul: #BAEEFF;
+    --cor-preta: #0A0A0A; 
+}
+
+html {
+    scroll-behavior: smooth;
+}
