@@ -1,0 +1,90 @@
+
+.titulo-nome-home {
+  font-family: var(--fonte-segunda);
+  color: white;
+  font-size: 8.7vw;
+}
+
+.titulo-sobrenome-home {
+  color: var(--cor-azul);
+  font-family: var(--fonte-segunda);
+  font-size: 6vw;
+}
+
+.frase-home {
+  margin-top: 30px;
+  font-size: 18px;
+  font-weight: 200;
+  font-family: var(--fonte-primeira);
+  color: white;
+  padding-left: 5px;
+}
+
+.frase-e-botao-home {
+    display: flex;
+    margin-top: 15px;
+    gap: 50px;
+    
+}
+
+
+
+
+.container_home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 55px;
+ 
+}
+
+.container-esquerda-home {
+  margin-left: 7rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  z-index: 9999;
+  }
+  
+.container-foto {
+    display: flex;
+    align-items: center;
+    margin-top: 60px;
+    margin-left: 20px;
+}
+.minha-foto {
+ width: 520px;
+}
+
+.botao-projetos  {
+    animation: flutuar 3s ease-in-out infinite;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    font-family: var(--fonte-primeira);
+    width: 180px;
+    color: white;
+    height: 40px;
+    border-radius: 10px;
+    border-color: var(--cor-azul);
+    margin-top: 15px;
+    background-color: var(--cor-preta);
+}
+/*animação do botao-projetos*/
+
+.botao-projetos:hover {
+  border-color: #62bfd4; 
+  box-shadow: 0px 4px 15px rgba(121, 180, 223, 0.3); 
+}
+
+@keyframes flutuar {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px); 
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
