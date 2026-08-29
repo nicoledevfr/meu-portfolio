@@ -1,12 +1,21 @@
-import styles from "./Menu.module.css";
+import "./Menu.css";
 
 export default function Menu() {
     return (
-       <div>
-    <h1 className={styles.tituloLogo}>
-        oiii
-    </h1>
- </div> 
+      <header className="header_menu">
+      <div className="container-menu">
+        <div className="titulo-meu-nome">
+          <h4>Nicole Cass</h4>
+        </div>
+        <div className="container-links">
+          <nav>
+            <a href="#contato">Contato</a>
+            <a href="#habilidades">Habilidades</a>
+            <a href="#projetos">Meus projetos</a>
+          </nav>
+        </div>
+      </div>
+    </header>
     )
  
 }
