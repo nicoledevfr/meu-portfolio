@@ -2,13 +2,13 @@
 .titulo-nome-home {
   font-family: var(--fonte-segunda);
   color: white;
-  font-size: 8.7vw;
+  font-size: 6.7vw;
 }
 
 .titulo-sobrenome-home {
   color: var(--cor-azul);
   font-family: var(--fonte-segunda);
-  font-size: 6vw;
+  font-size: 4.7vw;
 }
 
 .frase-home {
