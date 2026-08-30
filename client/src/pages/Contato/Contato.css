@@ -1,0 +1,86 @@
+.container-contato {
+    display: flex;
+    color: white;
+    margin-top: 100px;
+    justify-content: space-between;
+    margin-left: 100px;
+    margin-right: 100px;
+}
+.container-texto-contato {
+    width: 40%;
+}
+.titulo-contato {
+    font-size: 80px;
+    font-family: var(--fonte-primeira);
+    font-weight: 700;
+    color: var(--cor-azul);
+    margin-bottom: 25px;
+}
+.texto-contato {
+    font-family: var(--fonte-primeira);
+    font-size: 15px;
+    
+}
+.column-formulario {
+    display: flex;
+    flex-direction: column;
+}
+
+.column-formulario label {
+   font-size: 17px;
+   font-family: var(--fonte-primeira);
+   margin-bottom: 10px;
+   margin-top: 15px;
+}
+.column-formulario input  {
+    width: 520px;
+    height: 40px;
+    margin-bottom: 10px;
+    
+}
+input, textarea {
+    background-color: var(--cor-preta);
+    color: rgb(141, 132, 132);
+    border: none;
+    border-bottom: 2px solid var(--cor-azul); 
+    outline: none;
+    background: transparent;
+}
+textarea {
+    height: 50px;
+    margin-bottom: 20px;
+    
+}
+
+.botao-enviar {
+  animation: flutuar 3s ease-in-ouinfinite;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  font-family: var(--fonte-primeira);
+  width: 150px;
+  color: white;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--cor-azul);
+  background-color: var(--cor-preta);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.botao-enviar:hover {
+  border-color: #62bfd4; 
+  box-shadow: 0px 4px 15px rgba(121, 180, 223, 0.3);
+}
+.links-contato {
+    margin-top: 20px;
+    font-family: var(--fonte-primeira);
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+}
+.links-contato a {
+    margin-top: 10px;
+}
+.links-contato a:hover {
+    color: var(--cor-azul);
+}
+
