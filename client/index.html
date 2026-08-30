@@ -13,7 +13,36 @@
     <title>Portfolio</title>
   </head>
   <body>
+    <div id="tela-carregamento">
+      <h1 class="entrada-logo">
+        <span class="linha linha-1">> CARREGANDO PORTIFOLIO...</span><br />
+        <span class="linha linha-2">> TUDO PRONTO!</span><br />
+        <span class="linha linha-3"
+          >> OLÁ, SEJA BEM VINDO(A) AO MEU ESPAÇO!</span
+        >
+      </h1>
+      <div class="splash-loader"></div>
+    </div>
     <div id="root"></div>
+    <script>
+      const TEMPO_MINIMO = 3500;
+      const inicio = Date.now();
+
+      window.addEventListener("load", () => {
+        const tempoDecorrido = Date.now() - inicio;
+        const tempoRestante = Math.max(0, TEMPO_MINIMO - tempoDecorrido);
+
+        // Aguarda o tempo restante antes de sumir
+        setTimeout(() => {
+          const splash = document.getElementById("tela-carregamento");
+          if (splash) {
+            splash.style.opacity = "0";
+            splash.style.transition = "opacity 0.6s ease";
+            setTimeout(() => splash.remove(), 600);
+          }
+        }, tempoRestante);
+      });
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
