@@ -26,7 +26,7 @@ export const ProjetoEntity = new EntitySchema({
     tecnologias: {
       type: "varchar",
       length: 200,
-      nullable: true,
+      nullable: false,
     },
     url_do_projeto: {
       type: "varchar",
