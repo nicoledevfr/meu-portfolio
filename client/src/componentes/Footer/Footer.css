@@ -1,0 +1,11 @@
+.secao-footer {
+    margin-top: 200px;
+    color: white;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #141414;
+    font-family: var(--fonte-primeira);
+    font-size: 12px;
+}

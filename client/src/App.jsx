@@ -4,6 +4,7 @@ import AboutMe from "./pages/AboutMe/AboutMe";
 import Skils from "./pages/Skills/Skills";
 import Contato  from "./pages/Contato/Contato";
 import Projects from "./pages/Projects/Projects";
+import Footer from "./componentes/Footer/Footer";
 
 function App() {
   
@@ -15,6 +16,7 @@ function App() {
       <AboutMe />
       <Skils />
       <Contato />
+      <Footer />
     </>
   );
 }
