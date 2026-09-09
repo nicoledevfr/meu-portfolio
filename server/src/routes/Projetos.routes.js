@@ -15,11 +15,12 @@ const routesProjetos = express.Router();
 
 routesProjetos.post("/api/projetos", projetoCreateValidate, async (request, response) => {
   try {
-    const { nome, descricao, tecnologias, categoria, url_do_projeto } = request.body;
+    const { nome, imagem, descricao, tecnologias, categoria, url_do_projeto } = request.body;
 
     const projetoRepository = AppDataSource.getRepository(ProjetoEntity);
     const novoProjeto = projetoRepository.create({
       nome,
+      imagem,
       descricao,
       categoria,
       tecnologias,

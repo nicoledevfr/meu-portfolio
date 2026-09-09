@@ -14,6 +14,11 @@ export const ProjetoEntity = new EntitySchema({
       length: 100,
       nullable: false,
     },
+    imagem: {
+      type: "varchar",
+      length: 500,
+      nullable: false,
+    },
     descricao: {
       type: "text",
       nullable: false,

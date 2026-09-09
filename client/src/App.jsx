@@ -3,6 +3,7 @@ import Home from "./pages/Home/Home";
 import AboutMe from "./pages/AboutMe/AboutMe";
 import Skils from "./pages/Skills/Skills";
 import Contato  from "./pages/Contato/Contato";
+import Projects from "./pages/Projects/Projects";
 
 function App() {
   
@@ -10,6 +11,7 @@ function App() {
     <>
       <Menu />
       <Home />
+      <Projects />
       <AboutMe />
       <Skils />
       <Contato />
