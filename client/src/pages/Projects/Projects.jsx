@@ -23,7 +23,7 @@ export default function Projects() {
   }, []);
 
   return (
-    <section className="projetos-secao">
+    <section className="projetos-secao" id="projetos">
       <div className="titulo-projetos">
         <h1>PROJETOS</h1>
       </div>

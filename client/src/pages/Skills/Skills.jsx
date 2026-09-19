@@ -14,7 +14,7 @@ import tintaimg from "../../assets/tinta.png"
 
 export default function Skills() {
   return (
-    <section className="secao_skills">
+    <section className="secao_skills" id= "habilidades">
       <div className="container-skills">
         <h1 className="titulo-skills">HABILIDADES</h1>
         <div className="cards_skills">

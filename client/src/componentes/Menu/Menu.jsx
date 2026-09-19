@@ -5,13 +5,13 @@ export default function Menu() {
       <header className="header_menu">
       <div className="container-menu">
         <div className="titulo-meu-nome">
-          <h4>Nicole Cass</h4>
+          <h4>Nicole Cassiano</h4>
         </div>
         <div className="container-links">
           <nav>
-            <a href="#contato">Contato</a>
-            <a href="#habilidades">Habilidades</a>
             <a href="#projetos">Meus projetos</a>
+            <a href="#habilidades">Habilidades</a>
+            <a href="#contato">Contato</a>
           </nav>
         </div>
       </div>
