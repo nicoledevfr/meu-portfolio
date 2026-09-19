@@ -4,10 +4,9 @@ import { LiaExternalLinkAltSolid } from "react-icons/lia";
 import axios from "axios";
 import { useEffect, useState } from "react";
 
-
-
 export default function Projects() {
   const [projetos, setProjetos] = useState([]);
+  const [categoriaSelecionada, setCategoriaSelecionada] = useState(null);
 
   useEffect(() => {
     async function listarProjetos() {
@@ -22,6 +21,13 @@ export default function Projects() {
     listarProjetos();
   }, []);
 
+  const projetosFiltrados =
+    categoriaSelecionada === null
+      ? projetos
+      : projetos.filter(
+          (projeto) => projeto.categoria === categoriaSelecionada,
+        );
+
   return (
     <section className="projetos-secao" id="projetos">
       <div className="titulo-projetos">
@@ -29,15 +35,34 @@ export default function Projects() {
       </div>
 
       <div className="filtros-projetos">
-        <button>Todos</button>
-        <button>Frontend</button>
-        <button>Back-end</button>
-        <button>FullStack</button>
+        <button
+          className="botao-filtro"
+          onClick={() => setCategoriaSelecionada(null)}
+        >
+          Todos
+        </button>
+        <button
+          className="botao-filtro"
+          onClick={() => setCategoriaSelecionada("Frontend")}
+        >
+          Frontend
+        </button>
+        <button
+          className="botao-filtro"
+          onClick={() => setCategoriaSelecionada("Back-end")}
+        >
+          Backend
+        </button>
+        <button
+          className="botao-filtro"
+          onClick={() => setCategoriaSelecionada("FullStack")}
+        >
+          FullStack
+        </button>
       </div>
 
       <div className="projetos-lista">
-       
-          {projetos.map((projeto) => (
+          {projetosFiltrados.map((projeto) => (
             <div className="projeto-card" key={projeto.id}>
               <img
                 src={projeto.imagem}
@@ -54,7 +79,6 @@ export default function Projects() {
               </a>
             </div>
           ))}
-       
       </div>
     </section>
   );

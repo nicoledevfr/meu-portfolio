@@ -2,39 +2,49 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  padding: 60px;
+  padding: 0 clamp(20px, 8vw, 280px);
+  margin-top: 60px;
 }
 
 .titulo-projetos {
   display: flex;
   align-items: center;
-  font-size: 4rem;
+  font-size: 7rem;
+  margin-top: 100px;
+  margin-left: 20px;
   font-weight: 700;
   font-family: var(--fonte-primeira);
-  color: #eeeaea;
+  color: var(--cor-azul);
 }
 .filtros-projetos {
   display: flex;
   flex-direction: column;
   margin-top: 200px;
   align-items: center;
-  margin-left: 20px;
+ 
 }
 .filtros-projetos button {
-  width: 100px;
-  height: 30px;
-  margin: 10px;
+  width: 180px;
+  height: 40px;
+  margin: 5px;
   border-radius: 10px;
-  background-color: var(--cor-cinza);
-  border: none;
+  background-color: var(--cor-preta);
+  border: 1px solid var(--cor-azul);
   color: white;
   font-family: var(--fonte-primeira);
   font-size: 1rem;
   font-weight: 400;
 }
+.botao-filtro {
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+.botao-filtro:hover {
+  transform: translateY(-3px) scale(1.02);
+}
 
 .projeto-card h2 {
-  font-size: 1.2rem;
+  font-size: 1.5rem;
   font-weight: 600;
   margin-top: 10px;
   margin-bottom: 5px;
@@ -54,7 +64,6 @@
   color: white;
 }
 .projeto-card a:hover {
-  
   font-size: 0.76rem;
   transition: font-size 0.3s ease;
   color: var(--cor-azul);
@@ -66,10 +75,12 @@
   padding: 10px;
   width: 600px;
   height: 500px;
-  border-radius: 10px;
+  border-radius: 7px;
   max-height: 600px; 
   overflow-y: auto;
-  background-color: var(--cor-cinza);
+  background-color: rgb(14, 14, 14);
+  border: 1px solid var(--cor-azul);
+  margin-right: 20px;
 }
 .projeto-card {
   display: flex;
@@ -82,7 +93,7 @@
   color: white;
   border-radius: 10px;
   margin: 10px;
-  border: 1px solid white;
+  border: 1px solid var(--cor-azul);
 }
 .projeto-card p,
 h2, a{
@@ -109,7 +120,6 @@ h2, a{
 
 }
  
-/* estilização da rolagem */
 
 .projetos-lista::-webkit-scrollbar {
   width: 4px;
