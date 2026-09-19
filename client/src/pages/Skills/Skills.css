@@ -3,10 +3,10 @@
 }
 .titulo-skills {
   color: var(--cor-azul);
-  font-size: 50px;
+  font-size: 100px;
   text-align: center;
   font-family: var(--fonte-primeira);
-  font-weight: 600;
+  font-weight: 700;
 }
 .cards_skills {
   display: flex;
@@ -81,7 +81,7 @@ left: -70px;
 }
   .descricao-card {
   text-align: center;
-  font-size: 15px;
+  font-size: 20px;
   padding: 0 clamp(15px, 5vw, 80px);
   font-family: var(--fonte-primeira);
   margin-top: 180px;
@@ -90,12 +90,12 @@ left: -70px;
 .lista-card {
   color: white;
   font-family: var(--fonte-primeira);
-  font-size: 13px;
+  font-size: 15px;
   display: flex;
   justify-content: space-between;
   padding: 0 clamp(15px, 5vw, 80px);
   margin-top: 60px;
-  margin-bottom: 40px;
+  margin-bottom: 50px;
   line-height: 25px;
 }
 
@@ -112,6 +112,37 @@ left: -70px;
 
 .card-esquerda:hover .img-tinta {
   transform: scale(1.2);
+}
+
+.tec-html {
+  color: #F04900;
+}
+.tec-css {
+  color: #2965F1 ;
+}
+.tec-react {
+  color: #69D3EA;
+}
+.tec-vite {
+ color: #669EF7;
+}
+.tec-react-router {
+ color: #FC474F;
+}
+.tec-api {
+ color: #2965F1;
+}
+.tec-node {
+  color: #00EB01;
+}
+.tec-express {
+  color: #F2DE1D;
+}
+.tec-postgre {
+  color: #206090;
+}
+tec-sql {
+  color: #ED661B;
 }
 
 

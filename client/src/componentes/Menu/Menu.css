@@ -60,3 +60,10 @@ a {
     margin-bottom: 20px;
   }
 }
+
+
+#projetos,
+#habilidades,
+#contato {
+  scroll-margin-top: 170px; 
+}

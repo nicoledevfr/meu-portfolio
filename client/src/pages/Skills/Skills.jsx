@@ -23,7 +23,7 @@ export default function Skills() {
               <img src={tintaimg} alt="imagem tinta" className="img-tinta"/>
             </div>
             <h1 className="titulocard">
-              <span className="contraste-titulo-frontend">Fron</span>t-End
+              FRONT-END
             </h1>
             <p className="descricao-card">
               Desenvolvimento de interfaces modernas e responsivas com React,
@@ -32,19 +32,19 @@ export default function Skills() {
             <div className="lista-card">
               <ul className="nome-tecnologia">
                 <li>
-                  HTML & CSS <FaHtml5 /> <FaCss3Alt />
+                  HTML & CSS <FaHtml5  className="tec-html"/> <FaCss3Alt  className="tec-css"/>
                 </li>
                 <li>
-                  React <FaReact />
+                  React <FaReact className="tec-react" />
                 </li>
                 <li>
-                  Vite <TbBrandVite />
+                  Vite <TbBrandVite className="tec-vite"/>
                 </li>
                 <li>
-                  React Router <SiReactrouter />
+                  React Router <SiReactrouter className="tec-react-router"/>
                 </li>
                 <li>
-                  Fetch API <TbApi />
+                  Fetch API <TbApi className="tec-api"/>
                 </li>
               </ul>
              
@@ -56,9 +56,7 @@ export default function Skills() {
                 <FaGear />
            </div>
             <h1 className="titulocard">
-              Back-End & Dat
-              <span className="contraste-titulo-backend">aBa</span>
-              se
+              BACK-END
             </h1>
             <p className="descricao-card">
               Desenvolvimento de APIs REST, lógica de servidor e gerenciamento
@@ -67,20 +65,20 @@ export default function Skills() {
             <div className="lista-card">
               <ul className="nome-tecnologia">
                 <li>
-                  Node.js <FaNodeJs />
+                  Node.js <FaNodeJs className="tec-node"/>
                 </li>
                 <li>
-                  Express.js <SiExpress />
+                  Express.js <SiExpress className="tec-express" />
                 </li>
                 <li>
-                  PostgreSQL <DiPostgresql />
+                  PostgreSQL <DiPostgresql className="tec-postgre"/>
                  
                 </li>
                 <li>
-                  SQL <TbSql />
+                  SQL <TbSql className="tec-sql"/>
                 </li>
                 <li>
-                  Rest API <TbApi />
+                  REST API <TbApi className="tec-api"/>
                 </li>
               </ul>
               
