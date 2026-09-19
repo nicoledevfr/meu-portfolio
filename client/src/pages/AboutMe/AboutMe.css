@@ -13,25 +13,35 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 3rem; 
-  max-width: 1200px; 
+  gap: 3rem;
+  max-width: 1200px;
 }
 
 .container-texto-sobre {
+  --tamanho-texto-sobre: clamp(3.5rem, 7vw, 8rem);
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   flex-shrink: 0;
-}
-
-.titulo-grande-sobre {
   color: var(--cor-azul, #a6e3e9);
-  font-size: clamp(3.5rem, 6.5vw, 7.5rem);
   font-weight: 900;
   font-family: var(--fonte-primeira);
-  line-height: 0.82;
-  margin: 0;
-  letter-spacing: -2px;
+  font-size: var(--tamanho-texto-sobre);
+  line-height: 0.8;
+}
+
+.container-texto-sobre p {
+  width: 100%;
+  text-align: center;
+}
+
+.texto-sou {
+  transform: scaleX(1.42);
+}
+
+.texto-eu {
+  transform: scaleX(1.68);
 }
 
 .container-card-pc {
@@ -40,11 +50,11 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 660px; 
+  max-width: 660px;
 }
 
 .pc-desenho {
-  width: 100%; 
+  width: 100%;
   height: 1200px;
   display: block;
 }
@@ -66,7 +76,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  overflow-y: auto; 
+  overflow-y: auto;
   font-family: var(--fonte-primeira);
   font-weight: 700;
   color: #858282;
