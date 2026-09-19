@@ -9,7 +9,7 @@ export default function Contato() {
           <h2 className="titulo-contato">CONTATO</h2>
           <p className="texto-contato">
             Vamos criar algo incrível juntos. Entre em contato por uma das
-            plataformas ou envie-me um email...
+            plataformas ou envie-me uma mensagem...
           </p>
           <div className="links-contato">
             <a href="https://github.com/nicoledevfr">https://github.com/nicoledevfr <IoIosLink /></a>
@@ -17,6 +17,7 @@ export default function Contato() {
             href="https://www.linkedin.com/in/nicole-cassiano-dev/">
             www.linkedin.com/in/nicole-cassiano-dev <IoIosLink />
           </a>
+          <a href="#">nicolecassdevf@gmail.com <IoIosLink /> </a>
           </div>
           
         </div>

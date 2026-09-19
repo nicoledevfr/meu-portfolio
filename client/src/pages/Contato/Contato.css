@@ -6,12 +6,13 @@
     margin-top: 300px;
     margin-left: 100px;
     margin-right: 100px;
+     padding-inline: clamp(20px, 8vw, 270px);
 }
 .container-texto-contato {
     width: 40%;
 }
 .titulo-contato {
-    font-size: 80px;
+    font-size: 110px;
     font-family: var(--fonte-primeira);
     font-weight: 700;
     color: var(--cor-azul);
@@ -20,6 +21,8 @@
 .texto-contato {
     font-family: var(--fonte-primeira);
     font-size: 15px;
+    margin-left: 20px;
+    margin-top: 50px;
     
 }
 .column-formulario {
@@ -77,6 +80,7 @@ textarea {
     font-size: 12px;
     display: flex;
     flex-direction: column;
+    margin-left: 10px;
 }
 .links-contato a {
     margin-top: 10px;
