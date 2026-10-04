@@ -23,6 +23,7 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-radius: 12px;
+  transition: background-color 0.25s ease;
 }
 
 .titulo-meu-nome a {
@@ -43,7 +44,7 @@
 
 .container-links a:hover {
   color: var(--cor-azul);
-  transform: translateY(-3px);
+  transform: translateY(-3px) scale(1.02);
   display: inline-block;
 }
 
