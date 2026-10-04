@@ -1,5 +1,20 @@
 body {
     background-color: var(--cor-preta);
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -120px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(50, 58, 61, 0.24), transparent 45%),
+    radial-gradient(ellipse at 80% 70%, rgba(32, 49, 56, 0.2), transparent 40%);
+  filter: blur(80px);
 }
 
 #tela-carregamento {
@@ -64,5 +79,6 @@ body {
 @keyframes digitar {
   to { width: 100%; }
 }
+
 
 
