@@ -5,7 +5,7 @@ export default function Menu() {
       <header className="header_menu">
       <div className="container-menu">
         <div className="titulo-meu-nome">
-          <a href="#home">Nicole Cassiano</a>
+          <a href="#home">NICOLE </a>
         </div>
         <div className="container-links">
           <nav>

@@ -1,8 +1,13 @@
+.header_menu {
+  display: flex;
+  justify-content: center;
+  
+}
 .container-menu {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
+  width: 60%;
   height: 80px;
   box-sizing: border-box;
   font-family: var(--fonte-primeira);
@@ -12,16 +17,17 @@
   position: fixed;
   top: 0;
   z-index: 1000;
-  background-color: var(--cor-preta);
-  backdrop-filter: blur(200px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-  transition:
-    transform 0.4s cubic-bezier(0.25, 1, 0.5, 1),
-    color 0.3s ease;
+  background-color: rgba(29, 28, 28, 0.6); 
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border-radius: 15px;
+  -webkit-backdrop-filter: blur(12px); 
+  z-index: 1000;
+    transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+    cursor: pointer;
+    margin-top: 10px;
 }
 .titulo-meu-nome a {
   font-size: 20px;
@@ -29,7 +35,7 @@
 }
 .container-links a:hover {
   color: var(--cor-azul);
-  transform: translateY(-2px) scale(1.05);
+ transform: translateY(-3px) scale(1.02);
   display: inline-block;
 }
 
