@@ -1,5 +1,5 @@
 import "./Home.css";
-import minhafoto from "../../assets/minha-foto.png";
+import minhafoto from "../../assets/minha_foto.png";
 
 export default function Home() {
   return (
