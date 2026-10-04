@@ -36,25 +36,29 @@ export default function Projects() {
 
       <div className="filtros-projetos">
         <button
-          className="botao-filtro"
+          className={`botao-filtro${categoriaSelecionada === null ? " selecionado" : ""}`}
+          aria-pressed={categoriaSelecionada === null}
           onClick={() => setCategoriaSelecionada(null)}
         >
           Todos
         </button>
         <button
-          className="botao-filtro"
+          className={`botao-filtro${categoriaSelecionada === "Frontend" ? " selecionado" : ""}`}
+          aria-pressed={categoriaSelecionada === "Frontend"}
           onClick={() => setCategoriaSelecionada("Frontend")}
         >
           Frontend
         </button>
         <button
-          className="botao-filtro"
+          className={`botao-filtro${categoriaSelecionada === "Back-end" ? " selecionado" : ""}`}
+          aria-pressed={categoriaSelecionada === "Back-end"}
           onClick={() => setCategoriaSelecionada("Back-end")}
         >
           Backend
         </button>
         <button
-          className="botao-filtro"
+          className={`botao-filtro${categoriaSelecionada === "FullStack" ? " selecionado" : ""}`}
+          aria-pressed={categoriaSelecionada === "FullStack"}
           onClick={() => setCategoriaSelecionada("FullStack")}
         >
           FullStack
@@ -62,23 +66,23 @@ export default function Projects() {
       </div>
 
       <div className="projetos-lista">
-          {projetosFiltrados.map((projeto) => (
-            <div className="projeto-card" key={projeto.id}>
-              <img
-                src={projeto.imagem}
-                alt={`Imagem do projeto ${projeto.nome}`}
-                className="projeto-imagem"
-              />
-              <h2> {projeto.nome} </h2>
-              <p> {projeto.descricao} </p>
-              <div className="tecnologias-projeto">
-                <p>{projeto.tecnologias}</p>
-              </div>
-              <a href={projeto.url_do_projeto} target="_blank" rel="noreferrer">
-                Ver Projeto <LiaExternalLinkAltSolid />
-              </a>
+        {projetosFiltrados.map((projeto) => (
+          <div className="projeto-card" key={projeto.id}>
+            <img
+              src={projeto.imagem}
+              alt={`Imagem do projeto ${projeto.nome}`}
+              className="projeto-imagem"
+            />
+            <h2> {projeto.nome} </h2>
+            <p> {projeto.descricao} </p>
+            <div className="tecnologias-projeto">
+              <p>{projeto.tecnologias}</p>
             </div>
-          ))}
+            <a href={projeto.url_do_projeto} target="_blank" rel="noreferrer">
+              Ver Projeto <LiaExternalLinkAltSolid />
+            </a>
+          </div>
+        ))}
       </div>
     </section>
   );
