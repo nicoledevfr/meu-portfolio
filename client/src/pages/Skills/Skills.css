@@ -145,4 +145,20 @@ tec-sql {
   color: #ED661B;
 }
 
+@media (max-width: 1000px) {
+  .titulo-skills {
+    font-size: 60px;
+  }
 
+  .cards_skills {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .card-esquerda,
+  .card-direita {
+    width: 90%;
+  }
+}
