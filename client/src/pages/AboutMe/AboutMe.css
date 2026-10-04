@@ -14,17 +14,29 @@
   align-items: center;
   justify-content: center;
   gap: 3rem;
+<<<<<<< HEAD
+=======
+  width: min(100%, 1200px);
+>>>>>>> feature/Home
   max-width: 1200px;
 }
 
 .container-texto-sobre {
+<<<<<<< HEAD
   --tamanho-texto-sobre: clamp(3.5rem, 7vw, 8rem);
   display: flex;
   flex-direction: column;
+=======
+  --tamanho-texto-sobre: clamp(2rem, 5vw, 5rem);
+  display: flex;
+  flex-direction: row;
+>>>>>>> feature/Home
   justify-content: center;
   align-items: center;
+  gap: 1.1rem;
   flex-shrink: 0;
   color: var(--cor-azul, #a6e3e9);
+<<<<<<< HEAD
   font-weight: 900;
   font-family: var(--fonte-primeira);
   font-size: var(--tamanho-texto-sobre);
@@ -42,6 +54,29 @@
 
 .texto-eu {
   transform: scaleX(1.68);
+=======
+  font-size: var(--tamanho-texto-sobre);
+  font-weight: 900;
+  font-family: var(--fonte-primeira);
+  line-height: 0.8;
+  margin: 0;
+  letter-spacing: -2px;
+>>>>>>> feature/Home
+}
+
+.container-texto-sobre p {
+  width: auto;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.texto-sou {
+  transform: scaleX(1.15);
+}
+
+.texto-eu {
+  transform: scaleX(1.25);
 }
 
 .container-card-pc {
@@ -55,7 +90,11 @@
 
 .pc-desenho {
   width: 100%;
+<<<<<<< HEAD
   height: 1200px;
+=======
+  height: auto;
+>>>>>>> feature/Home
   display: block;
 }
 
@@ -88,3 +127,62 @@
 .conteudo-tela-pc p {
   margin: 0;
 }
+<<<<<<< HEAD
+=======
+
+@media (max-width: 1100px) {
+  .secao-sobre-mim {
+    min-height: auto;
+    padding: 4rem 1.5rem;
+  }
+  .conteudo-tela-pc {
+    margin-top: 0px;
+  }
+  .container-sobre-mim {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .container-texto-sobre {
+    --tamanho-texto-sobre: clamp(1.75rem, 6vw, 3.5rem);
+    margin-bottom: 0px;
+  }
+
+  .container-card-pc {
+    width: min(100%, 660px);
+    margin-top: clamp(-12rem, -18vw, -5rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .secao-sobre-mim {
+    padding: 3rem 1rem;
+  }
+
+  .container-sobre-mim {
+    gap: 0;
+  }
+
+  .container-texto-sobre {
+    --tamanho-texto-sobre: clamp(1.4rem, 10vw, 2.8rem);
+    gap: 0.7rem;
+  }
+
+  .texto-sou {
+    transform: scaleX(1.08);
+  }
+
+  .texto-eu {
+    transform: scaleX(1.15);
+  }
+
+  .conteudo-tela-pc {
+    padding: 0.7rem;
+    font-size: clamp(0.42rem, 1.8vw, 0.65rem);
+  }
+
+  .nome-destaque-pc {
+    font-size: 0.8rem;
+  }
+}
+>>>>>>> feature/Home
