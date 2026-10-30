@@ -24,8 +24,10 @@ export default function Menu() {
         <div className={`container-links${menuAberto ? " menu-aberto" : ""}`}>
           <nav id="links-principais" aria-label="Navegação principal">
             <a href="#projetos" onClick={() => setMenuAberto(false)}>Meus projetos</a>
+             <a href="#sobre" onClick={() => setMenuAberto(false)}>Sobre mim</a>
             <a href="#habilidades" onClick={() => setMenuAberto(false)}>Habilidades</a>
             <a href="#contato" onClick={() => setMenuAberto(false)}>Contato</a>
+            
           </nav>
         </div>
       </div>
