@@ -1,5 +1,6 @@
 import "./Projects.css";
-
+import { GoChevronLeft } from "react-icons/go";
+import { GoChevronRight } from "react-icons/go";
 import { LiaExternalLinkAltSolid } from "react-icons/lia";
 import axios from "axios";
 import { useEffect, useState } from "react";
@@ -7,6 +8,8 @@ import { useEffect, useState } from "react";
 export default function Projects() {
   const [projetos, setProjetos] = useState([]);
   const [categoriaSelecionada, setCategoriaSelecionada] = useState(null);
+  const [index, setIndex] = useState(0); // <- novo
+  const [fimDaLista, setFimDaLista] = useState(false);
 
   useEffect(() => {
     async function listarProjetos() {
@@ -17,7 +20,6 @@ export default function Projects() {
         console.error("Erro ao obter projetos:", error);
       }
     }
-
     listarProjetos();
   }, []);
 
@@ -27,6 +29,38 @@ export default function Projects() {
       : projetos.filter(
           (projeto) => projeto.categoria === categoriaSelecionada,
         );
+
+  // reseta pro primeiro quando troca filtro
+  useEffect(() => {
+    setIndex(0);
+    setFimDaLista(false);
+  }, [categoriaSelecionada]);
+
+  const navegar = (direcao) => {
+    if (projetosFiltrados.length === 0) return;
+
+    if (projetosFiltrados.length === 1) {
+      setFimDaLista((atual) => !atual);
+      return;
+    }
+
+    if (fimDaLista) {
+      setFimDaLista(false);
+      setIndex(direcao > 0 ? 0 : projetosFiltrados.length - 1);
+      return;
+    }
+
+    setFimDaLista(false);
+    setIndex((i) => (i + direcao + projetosFiltrados.length) % projetosFiltrados.length);
+  };
+
+  const next = () => navegar(1);
+
+  const prev = () => {
+    navegar(-1);
+  };
+
+  const projetoAtual = projetosFiltrados[index];
 
   return (
     <section className="projetos-secao" id="projetos">
@@ -65,24 +99,65 @@ export default function Projects() {
         </button>
       </div>
 
-      <div className="projetos-lista">
-        {projetosFiltrados.map((projeto) => (
-          <div className="projeto-card" key={projeto.id}>
-            <img
-              src={projeto.imagem}
-              alt={`Imagem do projeto ${projeto.nome}`}
-              className="projeto-imagem"
-            />
-            <h2> {projeto.nome} </h2>
-            <p> {projeto.descricao} </p>
-            <div className="tecnologias-projeto">
-              <p>{projeto.tecnologias}</p>
+      {/* GALERIA */}
+      <div className="galeria-projetos">
+        <div className="navegacao-galeria">
+          <button
+            onClick={prev}
+            className="botao-filtro seta-galeria seta-anterior"
+            aria-label="Projeto anterior"
+          >
+            <GoChevronLeft />
+          </button>
+
+          {!projetoAtual || fimDaLista ? (
+            <div className="projeto-card" id="projeto-card-indisponivel">
+              {!projetoAtual
+                ? "Projetos dessa Stack estarão disponíveis em breve!"
+                : "Não há mais projetos para essa stack, em breve adicionarei mais.."}
             </div>
-            <a href={projeto.url_do_projeto} target="_blank" rel="noreferrer">
-              Ver Projeto <LiaExternalLinkAltSolid />
-            </a>
+          ) : (
+            <div className="projeto-card" key={projetoAtual.id}>
+              <img
+                src={projetoAtual.imagem}
+                alt={`Imagem do projeto ${projetoAtual.nome}`}
+                className="projeto-imagem"
+              />
+              <h2> {projetoAtual.nome} </h2>
+              <p> {projetoAtual.descricao} </p>
+              <div className="tecnologias-projeto">
+                <p>{projetoAtual.tecnologias}</p>
+              </div>
+              <a href={projetoAtual.url_do_projeto} target="_blank" rel="noreferrer">
+                Ver Projeto <LiaExternalLinkAltSolid />
+              </a>
+            </div>
+          )}
+
+          <button
+            onClick={next}
+            className="botao-filtro seta-galeria seta-proxima"
+            aria-label="Proximo projeto"
+          >
+            <GoChevronRight />
+          </button>
+        </div>
+
+        {projetosFiltrados.length > 1 && (
+          <div className="indicadores-projetos">
+            {projetosFiltrados.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => {
+                  setFimDaLista(false);
+                  setIndex(i);
+                }}
+                className={`botao-filtro${i === index ? " selecionado" : ""}`}
+                aria-label={`Ir para o projeto ${i + 1}`}
+              />
+            ))}
           </div>
-        ))}
+        )}
       </div>
     </section>
   );
