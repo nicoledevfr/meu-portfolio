@@ -112,8 +112,8 @@
   border: 1px solid var(--cor-azul);
 }
 .projeto-card p,
-h2,
-a {
+.projeto-card h2,
+.projeto-card a {
   padding: 0 10px;
 }
 .projeto-imagem {
