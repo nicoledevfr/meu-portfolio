@@ -1,7 +1,7 @@
 import Menu from "./componentes/Menu/Menu";
-import Home from "./pages/Home/Home";
+import Home from "./pages/Inicio/Inicio";
 import AboutMe from "./pages/AboutMe/AboutMe";
-import Skils from "./pages/Skills/Skills";
+import Skills from "./pages/Habilidades/Skills";
 import Contato  from "./pages/Contato/Contato";
 import Projects from "./pages/Projects/Projects";
 import Footer from "./componentes/Footer/Footer";
@@ -14,7 +14,7 @@ function App() {
       <Home />
       <Projects />
       <AboutMe />
-      <Skils />
+      <Skills />
       <Contato />
       <Footer />
     </>
