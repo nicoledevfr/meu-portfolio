@@ -2,14 +2,16 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  padding: 0 clamp(20px, 8vw, 280px);
-  margin-top: 60px;
+  width: min(calc(100% - (2 * var(--margem-pagina))), var(--largura-pagina));
+  margin-inline: auto;
+  box-sizing: border-box;
+  margin-top: var(--espacamento-secoes);
 }
 
 .titulo-projetos {
   display: flex;
   align-items: center;
-  font-size: 6vw;
+  font-size: var(--tamanho-titulo-pagina);
   margin-top: 100px;
   margin-left: 20px;
   margin-right: 20px;
@@ -176,7 +178,7 @@ a {
   .titulo-projetos {
     justify-content: center;
     margin-bottom: 20px;
-    font-size: 90px;
+    font-size: var(--tamanho-titulo-pagina);
   }
   .projeto-card {
     width: 100%;
@@ -189,7 +191,7 @@ a {
 }
 @media (max-width: 580px) {
   .titulo-projetos {
-    font-size: 15vw;
+    font-size: var(--tamanho-titulo-pagina);
   }
 
   .filtros-projetos {

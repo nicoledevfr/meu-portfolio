@@ -4,9 +4,10 @@
   justify-content: center;
   gap: 60px;
   min-height: 100vh;
-  width: 100%;
-  margin-top: 20px;
+  width: min(calc(100% - (2 * var(--margem-pagina))), var(--largura-pagina));
+  margin-inline: auto;
   box-sizing: border-box;
+  margin-top: 20px;
 }
 .container-esquerda-home {
   display: flex;

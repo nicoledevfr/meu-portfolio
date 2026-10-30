@@ -1,9 +1,12 @@
 .container-skills {
-  margin-top: 300px;
+  margin-top: var(--espacamento-secoes);
+  width: min(calc(100% - (2 * var(--margem-pagina))), var(--largura-pagina));
+  margin-left: auto;
+  margin-right: auto;
 }
 .titulo-skills {
   color: var(--cor-azul);
-  font-size: 100px;
+  font-size: var(--tamanho-titulo-pagina);
   text-align: center;
   font-family: var(--fonte-primeira);
   font-weight: 700;
@@ -147,7 +150,7 @@ tec-sql {
 
 @media (max-width: 1000px) {
   .titulo-skills {
-    font-size: 60px;
+    font-size: var(--tamanho-titulo-pagina);
   }
 
   .cards_skills {
