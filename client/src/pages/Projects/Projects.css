@@ -1,20 +1,20 @@
 .projetos-secao {
   display: grid;
-  grid-template-columns: minmax(260px, 340px) 120px minmax(0, 680px);
+  grid-template-columns: minmax(500px, 500px) 120px minmax(420px, 1fr);
   align-items: flex-start;
-  column-gap: clamp(32px, 3vw, 48px);
-  width: min(100%, var(--largura-pagina));
+  column-gap: 24px;
+  width: min(calc(100% - 3rem), 1140px);
   margin-inline: auto;
   box-sizing: border-box;
   margin-top: var(--espacamento-secoes);
-  padding-inline: var(--margem-pagina);
+  padding-inline: 0;
   overflow: hidden;
 }
 
 .titulo-projetos {
   display: flex;
   align-items: center;
-  font-size: clamp(52px, 4vw, 68px);
+  font-size: var(--tamanho-titulo-pagina);
   margin: 150px 0 0;
   font-weight: 700;
   font-family: var(--fonte-primeira);
@@ -25,6 +25,12 @@
   white-space: nowrap;
   justify-self: start;
 }
+
+.titulo-projetos h1 {
+  font-size: var(--tamanho-titulo-pagina) !important;
+  line-height: 1;
+}
+
 .filtros-projetos {
   display: flex;
   flex-direction: column;
@@ -239,7 +245,7 @@
   }
 
   .titulo-projetos {
-    font-size: clamp(48px, 15vw, 60px);
+    font-size: var(--tamanho-titulo-pagina);
     justify-content: center;
     width: 100%;
     margin-top: 0;
