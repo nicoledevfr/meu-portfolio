@@ -143,19 +143,34 @@ export default function Projects() {
           </button>
         </div>
 
-        {projetosFiltrados.length > 1 && (
+        {projetosFiltrados.length > 0 && (
           <div className="indicadores-projetos">
-            {projetosFiltrados.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => {
-                  setFimDaLista(false);
-                  setIndex(i);
-                }}
-                className={`botao-filtro${i === index ? " selecionado" : ""}`}
-                aria-label={`Ir para o projeto ${i + 1}`}
-              />
-            ))}
+            {projetosFiltrados.length === 1 ? (
+              <>
+                <button
+                  onClick={() => setFimDaLista(false)}
+                  className={`botao-filtro${!fimDaLista ? " selecionado" : ""}`}
+                  aria-label="Ir para o projeto"
+                />
+                <button
+                  onClick={() => setFimDaLista(true)}
+                  className={`botao-filtro${fimDaLista ? " selecionado" : ""}`}
+                  aria-label="Ir para o aviso de fim da categoria"
+                />
+              </>
+            ) : (
+              projetosFiltrados.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => {
+                    setFimDaLista(false);
+                    setIndex(i);
+                  }}
+                  className={`botao-filtro${i === index && !fimDaLista ? " selecionado" : ""}`}
+                  aria-label={`Ir para o projeto ${i + 1}`}
+                />
+              ))
+            )}
           </div>
         )}
       </div>
