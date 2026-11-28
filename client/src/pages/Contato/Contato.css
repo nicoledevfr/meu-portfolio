@@ -126,6 +126,77 @@ textarea {
     color: var(--cor-azul);
 }
 
+.swal2-popup.swal-popup {
+    --swal2-backdrop: rgba(0, 0, 0, 0.76);
+    width: min(32rem, calc(100vw - 2rem));
+    padding: 2rem;
+    border: 1px solid rgba(186, 238, 255, 0.32);
+    border-radius: 16px;
+    background: var(--cor-cinza);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    color: white;
+    font-family: var(--fonte-primeira);
+}
+
+.swal2-popup .swal-title {
+    margin-top: 1rem;
+    color: var(--cor-azul);
+    font-family: var(--fonte-primeira);
+    font-size: clamp(1.35rem, 4vw, 1.8rem);
+    font-weight: 600;
+}
+
+.swal2-popup .swal-text {
+    color: rgba(255, 255, 255, 0.82);
+    font-family: var(--fonte-primeira);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.swal2-popup .swal-confirm-button.swal2-styled {
+    min-width: 7rem;
+    border: 1px solid var(--cor-azul);
+    border-radius: 8px;
+    background: var(--cor-azul);
+    color: var(--cor-preta);
+    font-family: var(--fonte-primeira);
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.swal2-popup .swal-confirm-button.swal2-styled:hover {
+    background: #d7f5ff;
+    transform: translateY(-1px);
+}
+
+.swal2-popup .swal-confirm-button.swal2-styled:focus-visible {
+    outline: 3px solid rgba(186, 238, 255, 0.45);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+.swal2-icon.swal-icon-success {
+    border-color: var(--cor-azul);
+    color: var(--cor-azul);
+}
+
+.swal2-icon.swal-icon-success [class^="swal2-success-line"] {
+    background-color: var(--cor-azul);
+}
+
+.swal2-icon.swal-icon-success .swal2-success-ring {
+    border-color: rgba(186, 238, 255, 0.3);
+}
+
+.swal2-icon.swal-icon-error {
+    border-color: #ff8291;
+    color: #ff8291;
+}
+
+.swal2-icon.swal-icon-error [class^="swal2-x-mark-line"] {
+    background-color: #ff8291;
+}
+
 @media (max-width: 1370px) {
     .column-formulario input {
         width: 100%;
