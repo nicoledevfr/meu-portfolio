@@ -83,7 +83,7 @@ const [message, setMessage] = useState("");
             href="https://www.linkedin.com/in/nicole-cassiano-dev/">
             www.linkedin.com/in/nicole-cassiano-dev <IoIosLink />
           </a>
-          <a href="#">nicolecassdevf@gmail.com <IoIosLink /> </a>
+         
           </div>
           
         </div>
