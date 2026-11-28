@@ -4,8 +4,10 @@ import { GoChevronRight } from "react-icons/go";
 import { LiaExternalLinkAltSolid } from "react-icons/lia";
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { useTraducao } from "../../i18nify";
 
 export default function Projects() {
+  const { traduzir } = useTraducao();
   const [projetos, setProjetos] = useState([]);
   const [categoriaSelecionada, setCategoriaSelecionada] = useState(null);
   const [index, setIndex] = useState(0); // <- novo
@@ -30,11 +32,13 @@ export default function Projects() {
           (projeto) => projeto.categoria === categoriaSelecionada,
         );
 
-  // reseta pro primeiro quando troca filtro
-  useEffect(() => {
+  const selecionarCategoria = (categoria) => {
+    if (categoria === categoriaSelecionada) return;
+
+    setCategoriaSelecionada(categoria);
     setIndex(0);
     setFimDaLista(false);
-  }, [categoriaSelecionada]);
+  };
 
   const navegar = (direcao) => {
     if (projetosFiltrados.length === 0) return;
@@ -65,37 +69,37 @@ export default function Projects() {
   return (
     <section className="projetos-secao" id="projetos">
       <div className="titulo-projetos">
-        <h1>PROJETOS</h1>
+        <h1>{traduzir("projetos.titulo")}</h1>
       </div>
 
       <div className="filtros-projetos">
         <button
           className={`botao-filtro${categoriaSelecionada === null ? " selecionado" : ""}`}
           aria-pressed={categoriaSelecionada === null}
-          onClick={() => setCategoriaSelecionada(null)}
+          onClick={() => selecionarCategoria(null)}
         >
-          Todos
+          {traduzir("projetos.todos")}
         </button>
         <button
           className={`botao-filtro${categoriaSelecionada === "Frontend" ? " selecionado" : ""}`}
           aria-pressed={categoriaSelecionada === "Frontend"}
-          onClick={() => setCategoriaSelecionada("Frontend")}
+          onClick={() => selecionarCategoria("Frontend")}
         >
-          Frontend
+          {traduzir("projetos.frontend")}
         </button>
         <button
           className={`botao-filtro${categoriaSelecionada === "Back-end" ? " selecionado" : ""}`}
           aria-pressed={categoriaSelecionada === "Back-end"}
-          onClick={() => setCategoriaSelecionada("Back-end")}
+          onClick={() => selecionarCategoria("Back-end")}
         >
-          Backend
+          {traduzir("projetos.backend")}
         </button>
         <button
           className={`botao-filtro${categoriaSelecionada === "FullStack" ? " selecionado" : ""}`}
           aria-pressed={categoriaSelecionada === "FullStack"}
-          onClick={() => setCategoriaSelecionada("FullStack")}
+          onClick={() => selecionarCategoria("FullStack")}
         >
-          FullStack
+          {traduzir("projetos.fullstack")}
         </button>
       </div>
 
@@ -105,7 +109,7 @@ export default function Projects() {
           <button
             onClick={prev}
             className="botao-filtro seta-galeria seta-anterior"
-            aria-label="Projeto anterior"
+            aria-label={traduzir("projetos.anterior")}
           >
             <GoChevronLeft />
           </button>
@@ -113,14 +117,14 @@ export default function Projects() {
           {!projetoAtual || fimDaLista ? (
             <div className="projeto-card" id="projeto-card-indisponivel">
               {!projetoAtual
-                ? "Projetos dessa Stack estarão disponíveis em breve!"
-                : "Não há mais projetos para essa stack, em breve adicionarei mais.."}
+                ? traduzir("projetos.vazio")
+                : traduzir("projetos.fimCategoria")}
             </div>
           ) : (
             <div className="projeto-card" key={projetoAtual.id}>
               <img
                 src={projetoAtual.imagem}
-                alt={`Imagem do projeto ${projetoAtual.nome}`}
+                alt={traduzir("projetos.textoAlternativoImagem", { nome: projetoAtual.nome })}
                 className="projeto-imagem"
               />
               <h2> {projetoAtual.nome} </h2>
@@ -129,7 +133,7 @@ export default function Projects() {
                 <p>{projetoAtual.tecnologias}</p>
               </div>
               <a href={projetoAtual.url_do_projeto} target="_blank" rel="noreferrer">
-                Ver Projeto <LiaExternalLinkAltSolid />
+                {traduzir("projetos.verProjeto")} <LiaExternalLinkAltSolid />
               </a>
             </div>
           )}
@@ -137,7 +141,7 @@ export default function Projects() {
           <button
             onClick={next}
             className="botao-filtro seta-galeria seta-proxima"
-            aria-label="Proximo projeto"
+            aria-label={traduzir("projetos.proximo")}
           >
             <GoChevronRight />
           </button>
@@ -150,12 +154,12 @@ export default function Projects() {
                 <button
                   onClick={() => setFimDaLista(false)}
                   className={`botao-filtro${!fimDaLista ? " selecionado" : ""}`}
-                  aria-label="Ir para o projeto"
+                  aria-label={traduzir("projetos.irParaProjeto", { numero: 1 })}
                 />
                 <button
                   onClick={() => setFimDaLista(true)}
                   className={`botao-filtro${fimDaLista ? " selecionado" : ""}`}
-                  aria-label="Ir para o aviso de fim da categoria"
+                  aria-label={traduzir("projetos.irParaFim")}
                 />
               </>
             ) : (
@@ -167,7 +171,7 @@ export default function Projects() {
                     setIndex(i);
                   }}
                   className={`botao-filtro${i === index && !fimDaLista ? " selecionado" : ""}`}
-                  aria-label={`Ir para o projeto ${i + 1}`}
+                  aria-label={traduzir("projetos.irParaProjeto", { numero: i + 1 })}
                 />
               ))
             )}

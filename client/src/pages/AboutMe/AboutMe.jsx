@@ -2,8 +2,10 @@ import "./AboutMe.css";
 import pc from "../../assets/computador.png";
 import { motion, useAnimationControls } from "framer-motion";
 import { useEffect, useRef } from "react";
+import { useTraducao } from "../../i18nify";
 
 export default function AboutMe() {
+  const { traduzir } = useTraducao();
   const telaRef = useRef(null);
   const controlesTexto = useAnimationControls();
 
@@ -27,19 +29,19 @@ export default function AboutMe() {
     return () => observer.disconnect();
   }, [controlesTexto]);
   const linhas = [
-    "CURIOSIDADE, ATENÇÃO AOS DETALHES E GOSTO PELAS COISAS BEM FEITAS ME DEFINEM.",
-    "ESTOU NO ÚLTIMO ANO DO ENSINO MÉDIO, EQUILIBRANDO OS ESTUDOS COM A PAIXÃO POR PROGRAMAÇÃO.",
-    "GOSTO DE TRANSFORMAR IDEIAS EM INTERFACES EM REACT E VER PROJETOS GANHANDO VIDA NO GITHUB.",
-    "FORA DO VS CODE, DIVIDO MEU TEMPO COM FAMÍLIA E AMIGOS.",
+    traduzir("sobre.linha1"),
+    traduzir("sobre.linha2"),
+    traduzir("sobre.linha3"),
+    traduzir("sobre.linha4"),
   ];
 
   return (
     <section className="secao-sobre-mim" id="sobre">
       <div className="container-sobre-mim">
         <div className="container-texto-sobre">
-          <p className="texto-quem">QUEM</p>
-          <p className="texto-sou">SOU</p>
-          <p className="texto-eu">EU?</p>
+          <p className="texto-quem">{traduzir("sobre.quem")}</p>
+          <p className="texto-sou">{traduzir("sobre.sou")}</p>
+          <p className="texto-eu">{traduzir("sobre.eu")}</p>
         </div>
 
         <motion.div
@@ -48,7 +50,7 @@ export default function AboutMe() {
           animate={{ y: [0, -10, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         >
-          <img src={pc} alt="desenho de um computador" className="pc-desenho" />
+          <img src={pc} alt={traduzir("sobre.textoAlternativoComputador")} className="pc-desenho" />
 
           <motion.div
             ref={telaRef}

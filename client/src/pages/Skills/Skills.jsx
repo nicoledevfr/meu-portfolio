@@ -10,24 +10,26 @@ import { SiExpress } from "react-icons/si";
 import { DiPostgresql } from "react-icons/di";
 import { TbSql } from "react-icons/tb";
 import { FaGear } from "react-icons/fa6";
-import tintaimg from "../../assets/tinta.png"
+import tintaimg from "../../assets/tinta.png";
+import { useTraducao } from "../../i18nify";
 
 export default function Skills() {
+  const { traduzir } = useTraducao();
+
   return (
     <section className="secao_skills" id= "habilidades">
       <div className="container-skills">
-        <h1 className="titulo-skills">HABILIDADES</h1>
+        <h1 className="titulo-skills">{traduzir("habilidades.titulo")}</h1>
         <div className="cards_skills">
           <div className="card-esquerda">
             <div className="tinta">
-              <img src={tintaimg} alt="imagem tinta" className="img-tinta"/>
+              <img src={tintaimg} alt={traduzir("habilidades.textoAlternativoTinta")} className="img-tinta"/>
             </div>
             <h1 className="titulocard">
-              FRONT-END
+              {traduzir("habilidades.frontend")}
             </h1>
             <p className="descricao-card">
-              Desenvolvimento de interfaces modernas e responsivas com React,
-              JavaScript, HTML e CSS.
+              {traduzir("habilidades.descricaoFrontend")}
             </p>
             <div className="lista-card">
               <ul className="nome-tecnologia">
@@ -56,11 +58,10 @@ export default function Skills() {
                 <FaGear />
            </div>
             <h1 className="titulocard">
-              BACK-END
+              {traduzir("habilidades.backend")}
             </h1>
             <p className="descricao-card">
-              Desenvolvimento de APIs REST, lógica de servidor e gerenciamento
-              de bancos de dados relacionais.
+              {traduzir("habilidades.descricaoBackend")}
             </p>
             <div className="lista-card">
               <ul className="nome-tecnologia">

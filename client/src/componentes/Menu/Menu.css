@@ -37,6 +37,22 @@
   gap: clamp(1.25rem, 3vw, 2.5rem);
 }
 
+.seletor-idioma button {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 6px;
+  padding: 0.35rem 0.55rem;
+  color: white;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.seletor-idioma button:hover,
+.seletor-idioma button.idioma-ativo {
+  color: var(--cor-azul);
+  border-color: var(--cor-azul);
+}
+
 .header_menu a {
   color: white;
   text-decoration: none;
@@ -103,6 +119,10 @@
 
   .container-links a {
     padding: 0.9rem 0.75rem;
+  }
+
+  .seletor-idioma {
+    padding: 0.75rem;
   }
 
   #projetos,

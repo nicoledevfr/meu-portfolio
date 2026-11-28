@@ -4,6 +4,7 @@ import { IoIosLink } from "react-icons/io";
 import emailjs from "@emailjs/browser";
 import { useState } from "react";
 import Swal from "sweetalert2";
+import { useTraducao } from "../../i18nify";
 
 const sweetAlertClasses = {
   popup: "swal-popup",
@@ -13,6 +14,7 @@ const sweetAlertClasses = {
 };
 
 export default function Contato() {
+const { traduzir } = useTraducao();
 
 const [name, setName] = useState("");
 const [email, setEmail] = useState("");
@@ -48,7 +50,7 @@ const [message, setMessage] = useState("");
     if (name && email && subject && message) {
       Swal.fire({
         icon: "success",
-        title: "Email enviado com sucesso!",
+        title: traduzir("contato.enviado"),
         customClass: {
           ...sweetAlertClasses,
           icon: "swal-icon-success",
@@ -57,7 +59,7 @@ const [message, setMessage] = useState("");
     } else {
       Swal.fire({
         icon: "error",
-        text: "Por favor, preencha todos os campos antes de enviar.",
+        text: traduzir("contato.camposObrigatorios"),
         customClass: {
           ...sweetAlertClasses,
           icon: "swal-icon-error",
@@ -72,10 +74,9 @@ const [message, setMessage] = useState("");
     <div id="contato" className="secao-contato">
       <div className="container-contato">
         <div className="container-texto-contato">
-          <h2 className="titulo-contato">CONTATO</h2>
+          <h2 className="titulo-contato">{traduzir("contato.titulo")}</h2>
           <p className="texto-contato">
-            Vamos criar algo incrível juntos. Entre em contato por uma das
-            plataformas ou envie-me uma mensagem...
+            {traduzir("contato.introducao")}
           </p>
           <div className="links-contato">
             <a href="https://github.com/nicoledevfr">https://github.com/nicoledevfr <IoIosLink /></a>
@@ -91,20 +92,19 @@ const [message, setMessage] = useState("");
           <form onSubmit={pegarEmail}>
             <div className="card-formulario">
               <div className="column-formulario">
-                <label htmlFor="">NOME</label>
-                <input type="text" placeholder="Seu nome" value={name} onChange={(e) => setName(e.target.value)} required />
+                <label htmlFor="contact-name">{traduzir("contato.nome")}</label>
+                <input id="contact-name" type="text" placeholder={traduzir("contato.nomePlaceholder")} value={name} onChange={(e) => setName(e.target.value)} required />
 
-                <label htmlFor="">EMAIL</label>
-                <input type="email" placeholder="Seuemail@gmail.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                <label htmlFor="contact-email">{traduzir("contato.email")}</label>
+                <input id="contact-email" type="email" placeholder={traduzir("contato.emailPlaceholder")} value={email} onChange={(e) => setEmail(e.target.value)} required />
 
-                <label htmlFor="">ASSUNTO</label>
-                <input type="text" placeholder="Assunto" value={subject} onChange={(e) => setSubject(e.target.value)} required />
+                <label htmlFor="contact-subject">{traduzir("contato.assunto")}</label>
+                <input id="contact-subject" type="text" placeholder={traduzir("contato.assuntoPlaceholder")} value={subject} onChange={(e) => setSubject(e.target.value)} required />
 
-                <label htmlFor="">MENSAGEM</label>
+                <label htmlFor="contact-message">{traduzir("contato.mensagem")}</label>
                 <textarea
-                  name=""
-                  id=""
-                  placeholder="Mensagem"
+                  id="contact-message"
+                  placeholder={traduzir("contato.mensagemPlaceholder")}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   required
@@ -112,7 +112,7 @@ const [message, setMessage] = useState("");
               </div>
 
               <button type="submit" className="botao-enviar" onClick={sucessoEnviarEmail}>
-                Enviar
+                {traduzir("contato.enviar")}
               </button>
             </div>
           </form>
