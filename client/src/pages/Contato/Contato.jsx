@@ -32,7 +32,7 @@ const [message, setMessage] = useState("");
       message: message,
       email: email,
     }
-    emailjs.send("service_3i1dr64", "template_x895dp9", templateParams, "5XAAjWkNbEbFTGpVV").then((response) => {
+    emailjs.send(import.meta.env.VITE_EMAILJS_SERVICE_ID, import.meta.env.VITE_EMAILJS_TEMPLATE_ID, templateParams, import.meta.env.VITE_EMAILJS_PUBLIC_KEY).then((response) => {
       console.log("Email enviado com sucesso!", response.status, response.text);
     setName("");
     setEmail("");

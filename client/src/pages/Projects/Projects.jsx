@@ -6,6 +6,8 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { useTraducao } from "../../i18nify";
 
+const apiBaseUrl = import.meta.env.VITE_API_URL || "http://localhost:8888";
+
 export default function Projects() {
   const { traduzir } = useTraducao();
   const [projetos, setProjetos] = useState([]);
@@ -16,7 +18,7 @@ export default function Projects() {
   useEffect(() => {
     async function listarProjetos() {
       try {
-        const response = await axios.get("http://localhost:8888/api/projetos");
+        const response = await axios.get(`${apiBaseUrl}/api/projetos`);
         setProjetos(response.data.projetos);
       } catch (error) {
         console.error("Erro ao obter projetos:", error);

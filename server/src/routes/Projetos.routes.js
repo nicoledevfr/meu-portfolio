@@ -9,11 +9,13 @@ import {
   OK_STATUS,
 } from "../constants/server.js";
 import { AppDataSource } from "../config/database.js";
+import { requireAdminApiKey } from "../middlewares/requireAdminApiKey.js";
 
 const routesProjetos = express.Router();
 
 routesProjetos.post(
   "/api/projetos",
+  requireAdminApiKey,
   projetoCreateValidate,
   async (request, response) => {
     try {
@@ -66,39 +68,43 @@ routesProjetos.get("/api/projetos", async (request, response) => {
   }
 });
 
-routesProjetos.delete("/api/projetos/:id", async (request, response) => {
-  try {
-    const id = Number(request.params.id);
+routesProjetos.delete(
+  "/api/projetos/:id",
+  requireAdminApiKey,
+  async (request, response) => {
+    try {
+      const id = Number(request.params.id);
 
-    if (!Number.isInteger(id) || id <= 0) {
-      return response.status(BAD_REQUEST_STATUS).json({
-        error: "ID do projeto inválido",
+      if (!Number.isInteger(id) || id <= 0) {
+        return response.status(BAD_REQUEST_STATUS).json({
+          error: "ID do projeto inválido",
+        });
+      }
+
+      const projetoRepository = AppDataSource.getRepository(ProjetoEntity);
+      const projeto = await projetoRepository.findOneBy({ id });
+
+      if (!projeto) {
+        return response
+          .status(NOT_FOUND_STATUS)
+          .json({ error: "Projeto não encontrado" });
+      }
+
+      await projetoRepository.remove(projeto);
+
+      return response
+        .status(OK_STATUS)
+        .json({ message: "Projeto removido com sucesso." });
+    } catch (error) {
+      console.error("Erro ao remover projeto:", error);
+      return response.status(INTERNAL_SERVER_STATUS).json({
+        error:
+          process.env.NODE_ENV === "development"
+            ? error.message
+            : "Erro interno ao remover projeto",
       });
     }
-
-    const projetoRepository = AppDataSource.getRepository(ProjetoEntity);
-    const projeto = await projetoRepository.findOneBy({ id });
-
-    if (!projeto) {
-      return response
-        .status(NOT_FOUND_STATUS)
-        .json({ error: "Projeto não encontrado" });
-    }
-
-    await projetoRepository.remove(projeto);
-
-    return response
-      .status(OK_STATUS)
-      .json({ message: "Projeto removido com sucesso." });
-  } catch (error) {
-    console.error("Erro ao remover projeto:", error);
-    return response.status(INTERNAL_SERVER_STATUS).json({
-      error:
-        process.env.NODE_ENV === "development"
-          ? error.message
-          : "Erro interno ao remover projeto",
-    });
-  }
-});
+  },
+);
 
 export default routesProjetos;
