@@ -129,6 +129,39 @@
     margin-top: 30px;
   }
 
+  .container-esquerda-home {
+    align-items: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .titulo-nome-home {
+    font-size: clamp(3.5rem, 12vw, 5rem);
+  }
+
+  .titulo-sobrenome-home {
+    font-size: clamp(2.4rem, 9.5vw, 3.625rem);
+    margin-left: 0;
+  }
+
+  .frase-e-botao-home {
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: clamp(8px, 2vw, 16px);
+  }
+
+  .frase-home {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: clamp(10px, 3vw, 13px);
+    white-space: normal;
+    text-align: center;
+  }
+
+  .botao-projetos {
+    width: 110px;
+  }
+
   .minha-foto {
     width: min(440px, 100%);
     height: auto;
