@@ -189,7 +189,7 @@
   }
   .container-texto-sobre p { width: auto; }
   .container-card-pc {
-    width: min(100%, 580px);
+    width: min(120%, 600px);
     margin-top: 
     -7.5rem;
     margin-bottom: 1rem;
@@ -198,10 +198,24 @@
     top: 39%;
     left: 13%;
     width: 70%;
+    height: 32%;
     padding: clamp(3px, 0.8vw, 5px);
     gap: clamp(1px, 0.25vw, 2px);
     font-size: clamp(11px, 1vw, 5px);
     line-height: 1.08;
   }
   .nome-destaque-pc { font-size: inherit; }
+}
+
+@media (max-width: 480px) {
+  .conteudo-tela-pc {
+    top: 37%;
+    left: 13%;
+    width: 72%;
+    height: 46%;
+    padding: 2px;
+    gap: 1px;
+    font-size: 12px;
+    line-height: 1.05;
+  }
 }
