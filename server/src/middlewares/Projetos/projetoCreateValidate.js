@@ -1,6 +1,13 @@
 export function projetoCreateValidate(request, response, next) {
-  const { nome, imagem, descricao, tecnologias, categoria, url_do_projeto } =
-    request.body ?? {};
+  const {
+    nome,
+    imagem,
+    descricao,
+    tecnologias,
+    categoria,
+    url_do_projeto,
+    url_do_site,
+  } = request.body ?? {};
 
   if (typeof nome !== "string" || nome.trim().length === 0) {
     return response
@@ -68,12 +75,38 @@ export function projetoCreateValidate(request, response, next) {
       });
   }
 
+  let urlDoSiteNormalizada = null;
+  if (
+    url_do_site !== undefined &&
+    url_do_site !== null &&
+    (typeof url_do_site !== "string" || url_do_site.trim() !== "")
+  ) {
+    if (typeof url_do_site !== "string" || url_do_site.trim().length > 500) {
+      return response
+        .status(400)
+        .json({ error: "A URL do site deve ter até 500 caracteres" });
+    }
+
+    urlDoSiteNormalizada = url_do_site.trim();
+    try {
+      const siteUrl = new URL(urlDoSiteNormalizada);
+      if (!["http:", "https:"].includes(siteUrl.protocol)) {
+        throw new Error("Protocolo inválido");
+      }
+    } catch {
+      return response
+        .status(400)
+        .json({ error: "A URL do site deve ser uma URL válida" });
+    }
+  }
+
   request.body.nome = nome.trim();
   request.body.imagem = imagem.trim();
   request.body.descricao = descricao.trim();
   request.body.tecnologias = tecnologias.trim();
   request.body.categoria = categoria.trim();
   request.body.url_do_projeto = url_do_projeto.trim();
+  request.body.url_do_site = urlDoSiteNormalizada;
 
   next();
 }

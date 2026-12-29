@@ -38,6 +38,11 @@ export const ProjetoEntity = new EntitySchema({
       length: 200,
       nullable: false,
     },
+    url_do_site: {
+      type: "varchar",
+      length: 500,
+      nullable: true,
+    },
     criado_em: {
       type: "timestamp with time zone",
       nullable: false,

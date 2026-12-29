@@ -24,6 +24,7 @@ routesProjetos.post(
         tecnologias,
         categoria,
         url_do_projeto,
+        url_do_site,
       } = request.body;
 
       const projetoRepository = AppDataSource.getRepository(ProjetoEntity);
@@ -34,6 +35,7 @@ routesProjetos.post(
         categoria,
         tecnologias,
         url_do_projeto,
+        url_do_site,
       });
       await projetoRepository.save(novoProjeto);
 

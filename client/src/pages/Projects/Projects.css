@@ -138,18 +138,72 @@
   margin-top: 5px;
   margin-bottom: 5px;
 }
-.projeto-card a {
+.acoes-projeto a {
   font-size: 0.7rem;
   font-weight: 400;
-  margin-top: 5px;
-  margin-bottom: 20px;
   text-decoration: none;
-  color: white;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
-.projeto-card a:hover {
-  font-size: 0.76rem;
-  transition: font-size 0.3s ease;
+
+.acoes-projeto a:hover {
+  font-size: 0.7rem;
+}
+
+.acoes-projeto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: auto 10px 18px;
+}
+
+.acoes-projeto .botao-github,
+.acoes-projeto .botao-site {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 7px;
+  padding: 9px 12px;
+}
+
+.acoes-projeto .botao-github {
+  color: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(186, 238, 255, 0.35);
+}
+
+.acoes-projeto .botao-github:hover {
   color: var(--cor-azul);
+  border-color: rgba(186, 238, 255, 0.7);
+}
+
+.acoes-projeto .botao-site {
+  color: #07131a;
+  background: var(--cor-azul);
+  border: 1px solid var(--cor-azul);
+  font-weight: 600;
+  box-shadow: 0 0 18px rgba(186, 238, 255, 0.2);
+}
+
+.acoes-projeto .botao-site:hover {
+  color: #07131a;
+  background: white;
+  border-color: white;
+  box-shadow: 0 0 22px rgba(186, 238, 255, 0.42);
+  transform: translateY(-1px);
+}
+
+.acoes-projeto svg {
+  font-size: 1rem;
+}
+
+.acoes-projeto .botao-site svg {
+  font-size: 0.9rem;
 }
 
 .projeto-card {

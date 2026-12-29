@@ -50,6 +50,12 @@ O servidor estará disponível em `http://localhost:3000`
 
 ## 🔌 Endpoints
 
+### Projetos
+
+O campo `url_do_site` é opcional no cadastro de projetos e guarda o endereço
+publicado para projetos Frontend ou FullStack. Antes de iniciar a API, aplique
+`server/migrations/20261229_add_url_do_site.sql` no banco PostgreSQL.
+
 ### POST /api/contato
 
 Enviar um novo contato

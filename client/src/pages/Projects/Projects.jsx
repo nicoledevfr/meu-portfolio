@@ -2,6 +2,7 @@ import "./Projects.css";
 import { GoChevronLeft } from "react-icons/go";
 import { GoChevronRight } from "react-icons/go";
 import { LiaExternalLinkAltSolid } from "react-icons/lia";
+import { FaGithub } from "react-icons/fa";
 import axios from "axios";
 import { useEffect, useState } from "react";
 
@@ -14,7 +15,7 @@ export default function Projects() {
   useEffect(() => {
     async function listarProjetos() {
       try {
-        const response = await axios.get("http://localhost:8888/api/projetos");
+        const response = await axios.get("https://meu-portfolio-0ug7.onrender.com/api/projetos");
         setProjetos(response.data.projetos);
       } catch (error) {
         console.error("Erro ao obter projetos:", error);
@@ -128,9 +129,28 @@ export default function Projects() {
               <div className="tecnologias-projeto">
                 <p>{projetoAtual.tecnologias}</p>
               </div>
-              <a href={projetoAtual.url_do_projeto} target="_blank" rel="noreferrer">
-                Ver Projeto <LiaExternalLinkAltSolid />
-              </a>
+              <div className="acoes-projeto">
+                <a
+                  className="botao-github"
+                  href={projetoAtual.url_do_projeto}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Ver no GitHub <FaGithub />
+                </a>
+                {(projetoAtual.categoria === "Frontend" ||
+                  projetoAtual.categoria === "FullStack") &&
+                  projetoAtual.url_do_site && (
+                    <a
+                      className="botao-site"
+                      href={projetoAtual.url_do_site}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Ver site <LiaExternalLinkAltSolid />
+                    </a>
+                  )}
+              </div>
             </div>
           )}
 
