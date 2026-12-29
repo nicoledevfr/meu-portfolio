@@ -2,7 +2,6 @@ import "dotenv/config";
 import { DataSource } from "typeorm";
 import { ProjetoEntity } from "../entidades/ProjetoEntity.js";
 
-
 const dbPort = Number(process.env.DB_PORT);
 const loggingEnabled = process.env.DB_LOGGING === "true";
 
@@ -13,9 +12,8 @@ export const AppDataSource = new DataSource({
   username: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
-  synchronize: false,
+  synchronize: process.env.DB_SYNC === "true",
+  ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : false,
   logging: loggingEnabled,
-  entities: [
-    ProjetoEntity,
-  ],
+  entities: [ProjetoEntity],
 });

@@ -4,9 +4,10 @@
   justify-content: center;
   gap: 60px;
   min-height: 100vh;
-  width: 100%;
-  margin-top: 20px;
+  width: min(calc(100% - (2 * var(--margem-pagina))), var(--largura-pagina));
+  margin-inline: auto;
   box-sizing: border-box;
+  margin-top: 20px;
 }
 .container-esquerda-home {
   display: flex;
@@ -37,7 +38,8 @@
 .frase-e-botao-home {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 24px;
   width: 100%;
   margin-top: 25px;
 }
@@ -92,10 +94,10 @@
 }
 
 .minha-foto {
-  margin-top: 20px;
-  width: 450px;
-  height: 580px;
+  width: 430px;
+  height: auto;
   margin-left: 15px;
+  object-fit: cover;
 }
 
 @media (max-width: 1080px) {
@@ -114,8 +116,8 @@
     width: 130px;
   }
   .minha-foto {
-    width: 360px;
-    height: 480px;
+    width: 370px;
+    height: auto;
     margin-top: 0px;
   }
 }
@@ -127,22 +129,42 @@
     margin-top: 30px;
   }
 
-  .container-direita-home {
-    width: min(480px, calc(100vw - 2rem));
+  .container-esquerda-home {
+    align-items: center;
+    width: 100%;
+    text-align: center;
   }
 
-  .container-foto {
-    width: 100%;
-    height: 190px;
-    overflow: hidden;
+  .titulo-nome-home {
+    font-size: clamp(3.5rem, 12vw, 5rem);
+  }
+
+  .titulo-sobrenome-home {
+    font-size: clamp(2.4rem, 9.5vw, 3.625rem);
+    margin-left: 0;
+  }
+
+  .frase-e-botao-home {
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: clamp(8px, 2vw, 16px);
+  }
+
+  .frase-home {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: clamp(10px, 3vw, 13px);
+    white-space: normal;
+    text-align: center;
+  }
+
+  .botao-projetos {
+    width: 110px;
   }
 
   .minha-foto {
-    display: block;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    object-fit: cover;
-    object-position: center 45%;
+    width: min(440px, 100%);
+    height: auto;
+    margin-left: 0;
   }
 }

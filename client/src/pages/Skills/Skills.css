@@ -1,9 +1,12 @@
 .container-skills {
-  margin-top: 300px;
+  margin-top: var(--espacamento-secoes);
+  width: min(calc(100% - (2 * var(--margem-pagina))), var(--largura-pagina));
+  margin-left: auto;
+  margin-right: auto;
 }
 .titulo-skills {
   color: var(--cor-azul);
-  font-size: 100px;
+  font-size: var(--tamanho-titulo-pagina);
   text-align: center;
   font-family: var(--fonte-primeira);
   font-weight: 700;
@@ -145,4 +148,20 @@ tec-sql {
   color: #ED661B;
 }
 
+@media (max-width: 1000px) {
+  .titulo-skills {
+    font-size: var(--tamanho-titulo-pagina);
+  }
 
+  .cards_skills {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .card-esquerda,
+  .card-direita {
+    width: 90%;
+  }
+}

@@ -4,9 +4,10 @@
     --cor-azul: #BAEEFF;
     --cor-preta: #0A0A0A; 
     --cor-cinza: rgb(29, 28, 28);
-    --margem-pagina: clamp(16px, 5vw, 80px);
-    --largura-pagina: 1440px;
-    --espacamento-secoes: 300px;
+    --largura-pagina: 1200px;
+    --margem-pagina: clamp(1rem, 7vw, 6.25rem);
+    --tamanho-titulo-pagina: clamp(3rem, 7.5vw, 6rem);
+    --espacamento-secoes: clamp(10rem, 15vw, 14rem);
 }
 
 html {
